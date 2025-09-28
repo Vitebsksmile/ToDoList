@@ -1,6 +1,9 @@
 package org.vitebsksmile.todolist.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -11,10 +14,13 @@ public class Task {
     private Long id;
 
     // заголовок задачи, в БД не может быть пустым
+    @NotBlank(message = "Заголовок не может быть пустым")
+    @Size(min = 1, max = 255, message = "Заголовок должен быть от 1 до 255 символов")
     @Column(nullable = false)
     private String title;
 
     // подробное описание задачи
+    @Size(max = 1000, message = "Описание не может превышать 1000 символов")
     private String description;
 
     // статус выполнения задачи
