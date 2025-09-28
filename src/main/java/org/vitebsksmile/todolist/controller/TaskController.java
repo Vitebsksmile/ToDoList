@@ -38,7 +38,7 @@ public class TaskController {
 
     // POST /api/tasks - создать новую задачу
     @PostMapping
-    public ResponseEntity<Task> createTask(@Valid @RequestBody Task task, BindingResult result) {
+    public ResponseEntity<?> createTask(@Valid @RequestBody Task task, BindingResult result) {
         if (result.hasErrors()) {
             return ResponseEntity.badRequest().body("Ошибка валидации: " + result.getFieldError().getDefaultMessage());
         }
